@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Both series lie in $\\mathbb{Z}[[x]]$.",
+      "id": "series-domain",
+      "lean_fragment": "∀ A C : PowerSeries ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C(x)$ be the Catalan series determined by $C(0)=0$ and $C(x)=x+C(x)^2$.",
+      "id": "catalan-definition",
+      "lean_fragment": "PowerSeries.constantCoeff C = 0 →\n    C = PowerSeries.X + C ^ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$A(x)=\\sum_{n\\ge 1}a(n)x^n$ have $a(1)=1$",
+      "id": "generating-series-normalization",
+      "lean_fragment": "PowerSeries.constantCoeff A = 0 →\n    PowerSeries.coeff 1 A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A(x)^2=A\\bigl(A(x)C(x)\\bigr).$$",
+      "id": "composition-equation",
+      "lean_fragment": "A ^ 2 = A.subst (A * C) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hanna conjectured that for every integer $n>1$,",
+      "id": "index-scope",
+      "lean_fragment": "∀ n : ℕ, 1 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad n=2^k+1\\text{ for some integer }k\\ge 0.$$",
+      "id": "parity-equivalence",
+      "lean_fragment": "(Odd (PowerSeries.coeff n A) ↔ ∃ k : ℕ, n = 2 ^ k + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-471d5bccf340da9f86eac74addd12c4bbb5a7e59",
+  "reading": {
+    "en": {
+      "contribution": "The target compares oddness of the integer coefficient at each index above one with that index being one more than a power of two. It states both implications for all normalized series satisfying the source equations.",
+      "credit": "Paul D. Hanna posed the conjecture in OEIS A374570, COMMENTS. July 11, 2024 dates the entry in AUTHOR. TrureTuring later formalized the parity result as hanna_conjecture at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The A374570 generating function is defined by a composition involving the Catalan series. Hanna asks for an exact description of the indices above one at which its coefficients are odd.",
+      "statement": "Let $C(x)$ be the Catalan series determined by $C(0)=0$ and $C(x)=x+C(x)^2$. Let $A(x)=\\sum_{n\\ge 1}a(n)x^n$ have $a(1)=1$ and satisfy\n$$A(x)^2=A\\bigl(A(x)C(x)\\bigr).$$\nHanna conjectured that for every integer $n>1$,\n$$a(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad n=2^k+1\\text{ for some integer }k\\ge 0.$$",
+      "title": "Hanna’s parity conjecture for the Catalan-composition series A374570"
+    },
+    "zh": {
+      "contribution": "Lean 将奇数系数的判定写成充要条件，对满足原文方程和归一化条件的级数及所有大于 1 的下标断言两个方向。指数允许为零。",
+      "credit": "Paul D. Hanna 在 OEIS A374570 的 COMMENTS 栏提出猜想。AUTHOR 栏给出的条目日期为 2024 年 7 月 11 日。TrureTuring 在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 hanna_conjecture 中给出形式化解答。",
+      "motivation": "A374570 的生成级数由含卡特兰级数的复合等式给出。Hanna 希望准确刻画下标大于 1 时出现奇数系数的位置。",
+      "statement": "设 $C(x)$ 是由 $C(0)=0$ 和 $C(x)=x+C(x)^2$ 确定的卡特兰级数。设 $A(x)=\\sum_{n\\ge 1}a(n)x^n$，其中 $a(1)=1$，并且\n$$A(x)^2=A\\bigl(A(x)C(x)\\bigr).$$\nHanna 猜想，对每个整数 $n>1$，都有\n$$a(n)\\text{ 为奇数}\\quad\\Longleftrightarrow\\quad \\text{存在整数 }k\\ge 0\\text{ 使得 }n=2^k+1.$$",
+      "title": "Hanna 关于卡特兰复合级数 A374570 的奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-113947-4290-hanna-a374570-catalan-composition-square-parity",
+  "review_scope": {
+    "boundary_cases": "Coefficient one normalizes the series and lies outside the parity test. The first tested index is two, which corresponds to exponent zero. Degree zero lies outside the parity test as well.",
+    "correspondence": {
+      "conclusion": "For every natural index greater than one, the indexed coefficient of A is odd if and only if the index equals two to some natural power plus one.",
+      "correspondence": "Lean takes arbitrary integer power series satisfying the source conditions. The fixed uniqueness lemmas identify them with the series of OEIS A374570. The theorem on those coefficients has the same quantifier and both directions.",
+      "definitions": "The series are over the integers. A and C are respectively the normalized generating series and the zero-constant Catalan series. An index selects the ordinary coefficient of the corresponding power of X in A.",
+      "hypotheses": "The constant terms of A and C are zero. The coefficient of X in A is one. C equals X plus its square, and the square of A equals A formally composed with the product A times C.",
+      "reviewer": "site-review-DB-hSXx8xaK3-Hm6SUTOyykHZZqRxl9IN92MhiFqJ5w",
+      "scope": "The target is the sole COMMENTS conjecture. EXAMPLE separately asks for an exact analytic radius of convergence. The fixed declaration proves the parity conjecture.",
+      "source_statement": "A374570 COMMENTS asserts an iff at all indices above one. NAME, FORMULA (1), and the displayed series in EXAMPLE specify the objects to which it applies."
+    },
+    "dependencies": "The target imports Mathlib for formal power series, substitution and integer oddness. The solution separately imports the pinned TrureTuring module for existence and uniqueness evidence and the parity theorem.",
+    "domains": "PowerSeries ℤ implements integer formal coefficients. The integer bounds n > 1 and k ≥ 0 identify exactly the admissible natural indices and exponents, respectively.",
+    "nonvacuity": "At the pinned TrureTuring revision, catalan_equation supplies the normalized C, and generating_equation supplies a normalized A for it with the required composition equation.",
+    "preparer": "site-publication-471d5bccf340da9f86eac74addd12c4bbb5a7e59",
+    "reviewer": "site-review-DB-hSXx8xaK3-Hm6SUTOyykHZZqRxl9IN92MhiFqJ5w",
+    "source_sha256": "fd1fe38c05e5a2fb7380611f53693562a0d82936149b365d9ef12e7f5b7d752b",
+    "target_digest": "f04c6098a324d3f6084b0a131fd46672217accb007e6a03fa78964857d44945a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A374570, COMMENTS, sole paragraph. “Conjecture: for n > 1, a(n) is odd iff n = 2^k + 1 for k >= 0.”",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the equivalence in OEIS A374570. TrureTuring proves it for every natural index n > 1 in hanna_conjecture at 1161e97e2525bf5f234321685d4420c8c52f30a4. The declarations catalan_unique and generating_unique identify the normalized series in the source with the series in that theorem. Existence of the normalized series is recorded in catalan_equation and generating_equation.",
+    "revision": "471d5bccf340da9f86eac74addd12c4bbb5a7e59",
+    "sha256": "fd1fe38c05e5a2fb7380611f53693562a0d82936149b365d9ef12e7f5b7d752b"
+  },
+  "source_digest": "fd1fe38c05e5a2fb7380611f53693562a0d82936149b365d9ef12e7f5b7d752b",
+  "sources": {
+    "README.md": {
+      "sha256": "fd1fe38c05e5a2fb7380611f53693562a0d82936149b365d9ef12e7f5b7d752b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ A C : PowerSeries ℤ,\n    PowerSeries.constantCoeff A = 0 →\n    PowerSeries.coeff 1 A = 1 →\n    PowerSeries.constantCoeff C = 0 →\n    C = PowerSeries.X + C ^ 2 →\n    A ^ 2 = A.subst (A * C) →\n    ∀ n : ℕ, 1 < n →\n      (Odd (PowerSeries.coeff n A) ↔ ∃ k : ℕ, n = 2 ^ k + 1)\n",
+    "state": "preparing",
+    "target_digest": "f04c6098a324d3f6084b0a131fd46672217accb007e6a03fa78964857d44945a"
+  },
+  "target_id": "proposition"
+}
