@@ -24,6 +24,30 @@
           "value": "猜想完整刻画了下标大于 1 的奇数系数。这些系数恰好出现在下标减 1 后为 2 的幂的位置。"
         }
       },
+      "review": {
+        "boundary_cases": "Coefficient one normalizes the series and lies outside the parity test. The first tested index is two, which corresponds to exponent zero. Degree zero lies outside the parity test as well.",
+        "correspondence": {
+          "conclusion": "For every natural index greater than one, the indexed coefficient of A is odd if and only if the index equals two to some natural power plus one.",
+          "correspondence": "Lean takes arbitrary integer power series satisfying the source conditions. The fixed uniqueness lemmas identify them with the series of OEIS A374570. The theorem on those coefficients has the same quantifier and both directions.",
+          "definitions": "The series are over the integers. A and C are respectively the normalized generating series and the zero-constant Catalan series. An index selects the ordinary coefficient of the corresponding power of X in A.",
+          "hypotheses": "The constant terms of A and C are zero. The coefficient of X in A is one. C equals X plus its square, and the square of A equals A formally composed with the product A times C.",
+          "reviewer": "site-review-DB-hSXx8xaK3-Hm6SUTOyykHZZqRxl9IN92MhiFqJ5w",
+          "scope": "The target is the sole COMMENTS conjecture. EXAMPLE separately asks for an exact analytic radius of convergence. The fixed declaration proves the parity conjecture.",
+          "source_statement": "A374570 COMMENTS asserts an iff at all indices above one. NAME, FORMULA (1), and the displayed series in EXAMPLE specify the objects to which it applies."
+        },
+        "dependencies": "The target imports Mathlib for formal power series, substitution and integer oddness. The solution separately imports the pinned TrureTuring module for existence and uniqueness evidence and the parity theorem.",
+        "domains": "PowerSeries ℤ implements integer formal coefficients. The integer bounds n > 1 and k ≥ 0 identify exactly the admissible natural indices and exponents, respectively.",
+        "evidence": {
+          "audit_sha256": "2abc9cfd75726d9214fb41cddbe7aca7dbd5e308954937980e890322dc6b1931",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ce00c6ad2c670afab833624396fc3f4dc9162360daed8fa9592116450e7b53b7"
+        },
+        "nonvacuity": "At the pinned TrureTuring revision, catalan_equation supplies the normalized C, and generating_equation supplies a normalized A for it with the required composition equation.",
+        "preparer": "site-publication-471d5bccf340da9f86eac74addd12c4bbb5a7e59",
+        "reviewer": "site-review-DB-hSXx8xaK3-Hm6SUTOyykHZZqRxl9IN92MhiFqJ5w",
+        "source_sha256": "fd1fe38c05e5a2fb7380611f53693562a0d82936149b365d9ef12e7f5b7d752b",
+        "target_digest": "f04c6098a324d3f6084b0a131fd46672217accb007e6a03fa78964857d44945a"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "471d5bccf340da9f86eac74addd12c4bbb5a7e59",
         "sha256": "fd1fe38c05e5a2fb7380611f53693562a0d82936149b365d9ef12e7f5b7d752b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f04c6098a324d3f6084b0a131fd46672217accb007e6a03fa78964857d44945a"
     }
   }
