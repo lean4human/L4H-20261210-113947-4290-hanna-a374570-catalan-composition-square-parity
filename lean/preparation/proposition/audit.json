@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The formal series include degree zero, whose coefficients are fixed by separate normalization conditions.",
+      "clause": "series-domain",
+      "conclusion": "The coefficient tested for oddness belongs to the integer ring, as required for the OEIS sequence.",
+      "definitions": "PowerSeries ℤ is the formal power series ring Z[[x]] with integer coefficients, with X for the indeterminate.",
+      "dependencies": "Mathlib supplies the formal series type and operations. The registered target requires no TrureTuring import.",
+      "hypotheses": "Both series share the integer coefficient ring. The subsequent hypotheses select the normalized pair.",
+      "nonvacuity": "The upstream catalanSeries and generatingSeries are both elements of PowerSeries ℤ and satisfy the hypotheses.",
+      "quantifiers": "The two series are universally bound before the normalization and defining equations are assumed.",
+      "scope_and_credit": "The use of formal integer series implements the generating functions of Hanna’s OEIS entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The expansion begins with x and has no degree-zero term. The shifted Catalan series is used directly.",
+      "clause": "catalan-definition",
+      "conclusion": "The normalized Catalan series selected by these hypotheses is the factor used in the argument of A.",
+      "definitions": "PowerSeries.X is x and C ^ 2 is the square of C in the formal series ring.",
+      "dependencies": "The fixed catalan_unique takes exactly the two Lean hypotheses for C and yields equality to catalanSeries.",
+      "hypotheses": "The equation C equals X plus C squared and the zero constant coefficient select the branch shown in EXAMPLE.",
+      "nonvacuity": "The pinned catalan_equation exhibits a series with zero constant term, linear coefficient one and the quadratic identity.",
+      "quantifiers": "The Catalan equation and constant coefficient condition are assumed for each candidate C before any index is chosen.",
+      "scope_and_credit": "The quadratic equation is in NAME and FORMULA. The zero-constant normalization comes from Hanna’s displayed C in EXAMPLE.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero has coefficient zero and degree one has coefficient one. The parity test starts at degree two.",
+      "clause": "generating-series-normalization",
+      "conclusion": "These conditions specify the normalization of the A whose higher coefficients are tested for oddness.",
+      "definitions": "The series sum begins at degree one. Its coefficient of x is coeff 1 A and the omitted constant term is zero.",
+      "dependencies": "The normalized hypotheses are inputs to generating_unique after C has been identified by catalan_unique.",
+      "hypotheses": "The target assumes precisely A(0)=0 and a(1)=1 as separate hypotheses, as encoded by the displayed expansion.",
+      "nonvacuity": "The fixed generating_equation provides a series with exactly these constant and linear coefficients.",
+      "quantifiers": "Normalization applies to every candidate A in the target before making a statement about any of its coefficient indices.",
+      "scope_and_credit": "Hanna’s FORMULA and EXAMPLE specify the generating series and its first degree. The parity test does not include a(1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both normalized factors have zero constant coefficients, so the inner argument is divisible by X squared and formal substitution is defined.",
+      "clause": "composition-equation",
+      "conclusion": "This identifies the functional equation whose normalized solution supplies the coefficients of the parity conjecture.",
+      "definitions": "A.subst (A * C) uses A as the outer series and the product A times C as its formal argument.",
+      "dependencies": "After rewriting C using catalan_unique, the functional equation is exactly the last premise of generating_unique.",
+      "hypotheses": "The identity is A squared equals A composed with A times C. The product has zero constant coefficient by normalization.",
+      "nonvacuity": "The pinned generating_equation proves this exact identity for generatingSeries and catalanSeries.",
+      "quantifiers": "The functional identity holds as a whole-series hypothesis for the quantified pair A and C, prior to quantifying n.",
+      "scope_and_credit": "NAME and FORMULA (1) supply the direction and the inner product in Hanna’s equation. The other FORMULA identities are not additional premises.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source excludes n equal to zero and one from this test. The least admissible index is n equal to two.",
+      "clause": "index-scope",
+      "conclusion": "The same if-and-only-if assertion is required at all natural coefficient degrees above one.",
+      "definitions": "The index is the ordinary coefficient degree from the generating function, without a shift in PowerSeries.coeff.",
+      "dependencies": "The fixed hanna_conjecture takes n : ℕ and hn : 1 < n, exactly the final index arguments of the Lean target.",
+      "hypotheses": "The index condition 1 < n is applied after the series hypotheses, with no extra bound on n.",
+      "nonvacuity": "The normalized pair exists by the fixed equations, and the source index n equal to two meets the strict bound.",
+      "quantifiers": "Every integer n greater than one is represented by a natural n satisfying 1 < n, with the same admissible index set.",
+      "scope_and_credit": "The bound is the one specified by Hanna in COMMENTS. The earlier index one in OFFSET belongs to the sequence normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent zero is allowed, so n equal to two is included. This agrees with a(2) equal to one in the displayed series.",
+      "clause": "parity-equivalence",
+      "conclusion": "Lean’s iff asserts both that oddness forces n to be one more than a power of two and that this index form forces oddness.",
+      "definitions": "Odd tests the integer coefficient of degree n of A. The right-hand side uses natural exponentiation with base two and then adds one.",
+      "dependencies": "The definition a n equals coeff n generatingSeries. The fixed hanna_conjecture gives exactly this iff for that series.",
+      "hypotheses": "The equivalence follows under the earlier series hypotheses and the bound 1 < n. No parity assumption is introduced as a separate premise.",
+      "nonvacuity": "The pinned equations supply an admissible pair and the displayed a(2) provides the first example of the asserted support.",
+      "quantifiers": "Once n is fixed above one, the right-hand side requires some natural k, exactly an integer k at least zero.",
+      "scope_and_credit": "The two directions are due to the conjecture stated by Hanna in COMMENTS. The fixed TrureTuring declaration is credited for the formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ce00c6ad2c670afab833624396fc3f4dc9162360daed8fa9592116450e7b53b7",
+  "repository": "lean4human/L4H-20261210-113947-4290-hanna-a374570-catalan-composition-square-parity",
+  "reviewer_operation": "site-review-DB-hSXx8xaK3-Hm6SUTOyykHZZqRxl9IN92MhiFqJ5w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full COMMENTS paragraph of OEIS A374570 is covered by the index and equivalence clauses. Its referenced series are fixed by the integer coefficients, normalized expansions and equations in NAME, FORMULA (1), and EXAMPLE. The normalization makes substitution valid and the pinned existence and uniqueness statements identify the same series. The exact radius question is a separate sentence in EXAMPLE and falls outside the COMMENTS conjecture.",
+  "source_digest": "fd1fe38c05e5a2fb7380611f53693562a0d82936149b365d9ef12e7f5b7d752b",
+  "target_id": "proposition"
+}
